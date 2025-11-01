@@ -1,0 +1,28 @@
+<!-- templates/authz/login.html -->
+{% extends 'base.html' %}
+{% block title %}Login — DigitalDocSys{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-6 col-lg-4">
+    <div class="card p-4">
+      <h4 class="mb-3">Welcome back</h4>
+      <form method="post">
+        {% csrf_token %}
+        <div class="mb-3">
+          {{ form.username.label_tag }} {{ form.username }}
+          {% if form.username.errors %}<div class="text-danger small">{{ form.username.errors }}</div>{% endif %}
+        </div>
+        <div class="mb-3">
+          {{ form.password.label_tag }} {{ form.password }}
+          {% if form.password.errors %}<div class="text-danger small">{{ form.password.errors }}</div>{% endif %}
+        </div>
+        <button class="btn btn-primary w-100">Login</button>
+      </form>
+      <div class="mt-3 text-center">
+        Don't have an account? <a href="{% url 'authz:signup' %}">Sign up</a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

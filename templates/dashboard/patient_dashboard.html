@@ -1,0 +1,22 @@
+<!-- templates/authz/patient_dashboard.html -->
+{% extends 'base.html' %}
+{% block title %}Patient Dashboard{% endblock %}
+{% block content %}
+<div class="card p-4">
+  <h4>Patient Dashboard</h4>
+  <p><strong>Name:</strong> {{ user.name }}</p>
+  <p><strong>Email:</strong> {{ user.email }}</p>
+  <p><strong>Unique ID:</strong> {{ user.unique_id }}</p>
+
+  <hr>
+  <h5>My Profile</h5>
+  {% if user.patient_profile %}
+    <p><strong>Age:</strong> {{ user.patient_profile.age }}</p>
+    <p><strong>Gender:</strong> {{ user.patient_profile.gender }}</p>
+    <p><strong>Blood Group:</strong> {{ user.patient_profile.blood_group }}</p>
+  {% endif %}
+
+  <hr>
+  <p>You can book appointments, upload documents, and view prescriptions from here (to be implemented in next modules).</p>
+</div>
+{% endblock %}
